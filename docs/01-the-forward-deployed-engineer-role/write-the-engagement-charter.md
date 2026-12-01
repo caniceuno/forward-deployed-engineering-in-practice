@@ -18,6 +18,10 @@ Define the purpose and scope of Ask Halyard, how we will measure its success and
 
 git clone https://github.com/caniceuno/forward-deployed-engineering-in-practice.git
 git status
+git add README.md .gitignore docs/evidence-template.md docs/engagement-charter.md docs/01-the-forward-deployed-engineer-role/write-the-engagement-charter.md
+git diff --cached --stat
+git commit -m "01-the-forward-deployed-engineer-role: add engagement charter"
+git push
 
 
 ## Results
