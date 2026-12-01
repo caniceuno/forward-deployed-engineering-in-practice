@@ -14,7 +14,12 @@ Define who is responsible and accountable for the delivery of Ask Halyard and id
 
 ## Commands
 
-None
+git status
+git add docs/role-boundaries.md docs/01-the-forward-deployed-engineer-role/map-role-boundaries.md
+git add docs/01-the-forward-deployed-engineer-role/map-role-boundaries.md
+git commit -m "01-the-forward-deployed-engineer-role: map role boundaries"
+git push
+
 
 ## Results
 
