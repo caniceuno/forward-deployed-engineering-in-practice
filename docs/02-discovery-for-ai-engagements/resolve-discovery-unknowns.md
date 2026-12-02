@@ -15,7 +15,13 @@ Identify outstanding customer requirements and establish what evidence is needed
 
 ## Commands
 
-None
+```bash
+git status
+git add docs/discovery-canvas.md docs/discovery-question-log.md docs/02-discovery-for-ai-engagements/resolve-discovery-unknowns.md
+git --no-pager diff --cached --stat
+git commit -m "02-discovery-for-ai-engagements: resolve discovery unknowns"
+git push
+```
 
 ## Results
 
