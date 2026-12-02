@@ -10,38 +10,32 @@
 ## Current workflow and baseline
 
 - [interview claim | HF-INT-01 Q1 | Priya] Employees may need to search multiple documents and contact colleagues to confirm which policy is current.
-
 - [interview claim | HF-INT-01 Q1 | Priya] A recent lookup took approximately fifteen minutes, but this was not measured.
-
 - [interview claim | HF-INT-01 Q1 | Priya] Several similar queries occur each day.
-
 - [decision] Establish a baseline over one week by asking employees to record the time from receiving a query until obtaining the correct approved answer, including time spent contacting colleagues. Based on HF-INT-01 Q8.
-
 - [decision] Compare equivalent searches using Ask Halyard against the baseline, measuring both completion time and answer accuracy without recording individual staff performance. Based on HF-INT-01 Q8.
 
 ## Wrong-answer cost
 
 - [assumption | owner: Tom] An incorrect handling policy could result in a temperature-sensitive shipment being stored at the wrong temperature, making the goods unusable. For example, an insulin shipment could be damaged, resulting in financial losses for Halyard, loss of customer trust and potentially the loss of a contract. Risk identified from HF-INT-01 Q1 and Q2.
-
 - [assumption | owner: Lena] Unauthorised access to confidential legal documents could result in sensitive information being shared externally, including with competitors. This could lead to legal consequences, financial losses and damage to Halyard's reputation. Risk identified from HF-INT-01 Q4 and Q11.
-
-- [assumption | owner: Finance Lead] Providing an incorrect rate card could result in underquoting a customer, leaving Halyard having to absorb the additional cost or request more money from the customer, potentially damaging customer confidence.
-
-- [assumption | owner: Finance Lead] Overquoting could result in customers rejecting quotes and taking their business elsewhere. Repeated instances could also give Halyard a reputation for being overpriced, making it more difficult to attract new customers. Both pricing risks are identified from HF-BRIEF-01 and HF-INT-01 Q6.
+- [assumption | owner: Finance Lead] Providing an incorrect rate card could result in underquoting a customer, leaving Halyard having to absorb the additional cost or request more money from the customer, potentially damaging customer confidence. Risk identified from HF-BRIEF-01 and HF-INT-01 Q6.
+- [assumption | owner: Finance Lead] Overquoting could result in customers rejecting quotes and taking their business elsewhere. Repeated instances could also give Halyard a reputation for being overpriced, making it more difficult to attract new customers. Risk identified from HF-BRIEF-01 and HF-INT-01 Q6.
 
 ## First slice and exclusions
 
 - [decision] The initial pilot will focus on a single approved operational policy lookup.
 - [decision] The pilot will initially be limited to Operations staff.
 - [interview claim | HF-INT-01 Q3 | Tom] Tom can identify the current approved handling SOP for the initial pilot.
-- [decision] Customer pricing, CRM lookups, historical support tickets and additional integrations will be excluded from the initial pilot.
+- [decision] Customer pricing, CRM lookups, historical support tickets, legal advice, shipment modifications and additional integrations will be excluded from the initial pilot.
 - [interview claim | HF-INT-01 Q9 | Tom] The system must initially be read-only and must not update shipments or issue credits.
+- [supplied fact | HF-BRIEF-01] The sponsor proposes a wider product including an HTTP API and MCP server. Our recommended initial pilot is narrower and excludes these additional interfaces.
 
 ### Scope recommendation
 
-I would prioritise operational policy lookups for Operations staff, as the interview has identified this as a recurring problem. Limiting the initial release to one approved policy and one department will allow us to demonstrate business value while reducing complexity. Customer pricing, historical support tickets and shipment modifications would remain outside the initial scope.
+I would prioritise operational policy lookups for Operations staff, as the interview has identified this as a recurring problem. Limiting the initial release to one approved policy and one department will allow us to demonstrate business value while reducing complexity. Customer pricing, historical support tickets, legal advice and shipment modifications would remain outside the initial scope.
 
-Customer-specific rate card lookups would require further investigation because they depend on identifying the correct customer account within the CRM, selecting the applicable rate card and retrieving the correct spreadsheet cells. Incorrect pricing could also have significant financial consequences for Halyard, so I would want to establish how this information is maintained and validated before including it in the system.
+Customer-specific rate card lookups, such as identifying which rate card applies to account ACME-0042, would require further investigation because they depend on identifying the correct customer account within the CRM, selecting the applicable rate card and retrieving the correct spreadsheet cells. Incorrect pricing could also have significant financial consequences for Halyard, so I would want to establish how this information is maintained and validated before including it in the system.
 
 ## Systems and data owners
 
@@ -59,6 +53,7 @@ Customer-specific rate card lookups would require further investigation because 
 - [decision] Success will be measured by comparing search times and answer accuracy between the current workflow and Ask Halyard, based on HF-INT-01 Q8.
 - [interview claim | HF-INT-01 Q8 | Priya] A response within a few seconds would be desirable, but no formal target has been approved.
 - [decision] Improved search times must not come at the expense of accuracy, source references or permission restrictions.
+- [decision] If validated search times do not improve and further optimisation is not feasible, reconsider whether the existing system or a simpler automation solution would provide better value before expanding the pilot.
 
 ## Constraints and approvals
 
