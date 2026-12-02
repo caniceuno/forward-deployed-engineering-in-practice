@@ -16,15 +16,14 @@ Understand the customer's current workflow, identify business risks and establis
 
 ## Commands
 
+```bash
 git status
-
+git diff -- docs/engagement-charter.md
 git add docs/discovery-canvas.md docs/engagement-charter.md docs/02-discovery-for-ai-engagements/build-the-discovery-canvas.md
-
 git diff --cached --stat
-
 git commit -m "02-discovery-for-ai-engagements: build discovery canvas"
-
 git push
+```
 
 ## Results
 
