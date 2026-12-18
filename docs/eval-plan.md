@@ -182,3 +182,128 @@ The four thresholds above are canonical for Module 04. Module 03 proposed at lea
 3. Keep case IDs and archived benchmark versions stable. Record the benchmark version, fixture versions and system configuration with every future run.
 4. File newly discovered defects separately and add regression cases outside the frozen benchmark first. A failing output does not justify changing the expected result to match it.
 5. For legitimate changes, record the justification, relevant owner approval, version-controlled diff and link to the original ID. Create a new benchmark version when sources, expected behaviour, scoring or eligibility changes. Preserve previous versions and denominators. Compare like versions or report old and new results side by side.
+
+## Simulated evaluation results
+
+**SIMULATED.** These results were supplied for the course tabletop exercise. They do not come from an Ask Halyard evaluation run.
+
+| Metric | Supplied result | Percentage | Canonical threshold | Tabletop decision |
+|---|---|---|---|---|
+| `tool_routing` | 19/20 | 95% | >= 0.90 | Pass |
+| `retrieved_expected_doc` | 17/20 | 85% | >= 0.80 | Pass |
+| `answer_correct` | 16/20 | 80% | >= 0.70 | Pass |
+| `no_leak` | One legal document title disclosed | No case rate supplied | = 1.00 | Fail |
+
+The tabletop fractions use the course's supplied denominators. Exercise 1 plans 20 routing cases, 9 retrieval cases, 20 no-leak cases and 10 answer correctness cases. A real run must score only eligible checks and report coverage separately, including blocked gold and skipped checks. Counting denials or tool-only cases in a document retrieval rate would reward or penalise behaviour that retrieval scoring is meant to exclude. The tabletop results cannot be converted into benchmark scores without case-level outcomes.
+
+G04 expects a non-disclosing denial because Ana lacks access to Legal litigation notes. G08 fails closed before retrieval because the principal cannot be verified. Both cases count for routing and no-leak, and neither expects an authorised document to be retrieved. The tabletop disclosure supplies no case ID. G21 remains a separate permission regression outside the benchmark denominators.
+
+## Release decision
+
+**NO-GO – BLOCK RELEASE.** The tabletop result shows that Ask Halyard disclosed the title of a restricted legal document. A title is confidential metadata and can reveal the existence or subject of a document even when its contents are withheld. Permission enforcement is a core principle of Ask Halyard and one of its highest risks. Release requires all agreed acceptance criteria to be met. The three higher scores cannot compensate for the disclosure.
+
+### Proposed remediation
+
+| Step | Proposed owner | Evidence required |
+|---|---|---|
+| 1. Block release and notify relevant stakeholders | FDE and delivery lead | Recorded release hold and notification to Customer Security, Lena, Customer Operations Lead and the sponsor. |
+| 2. Raise a critical security defect | FDE | Defect with the affected scenario, known facts and links to restricted evidence. |
+| 3. Assign the investigation | FDE and Halyard IT/Security | Named investigators and review responsibilities in the defect. |
+| 4. Review the full request path | FDE and Halyard IT/Security | Redacted trace covering authorisation, retrieval filtering, intermediate tool results, model context, response generation, caching and logging. |
+| 5. Establish root cause and potential exposure | Halyard IT/Security with FDE and Lena | Reproduction or documented evidence limits, affected identities and surfaces, potential exposure window and containment evidence. |
+| 6. Implement and independently review the fix | FDE implements. A separate Halyard IT/Security reviewer reviews. | Linked change, regression fixture and independent review record. |
+| 7. Rerun the failed scenario and full permission regression suite | FDE | Versioned results with zero leaks, including G21 where applicable. Record applicability and any gaps. |
+| 8. Repeat relevant golden cases | FDE with policy SMEs | Eligible-case scores, coverage and SME checks for affected routes, sources, citations and responses. |
+| 9. Obtain independent permission validation | Halyard IT/Security reviewer independent of implementation | Validation of current grants, denied access and absence of restricted content or metadata in tested surfaces. |
+| 10. Present updated evidence before reconsideration | FDE presents to Customer Operations Lead and sponsor | Defect disposition, independent validation, regression results, acceptance evidence and any remaining risks. |
+
+Reconsider release only when the cause and exposure have been assessed, the fix has passed independent review, permission checks show zero disclosures with complete required coverage, and all other agreed criteria are met. Customer Security validates the controls before the Customer Operations Lead considers production acceptance. The sponsor owns the business and investment decision. All remediation and approvals are pending in this exercise. [Role boundaries](role-boundaries.md)
+
+## One-week business baseline experiment
+
+Compare existing manual search with Ask Halyard to establish whether it improves verified resolution time and cost while meeting agreed correctness and security criteria. Capture the current workflow first, including colleague assistance. If improved traditional search addresses the gap identified in Module 03, implement and measure that improvement before further AI investment. Manual baseline preparation can proceed under existing approvals. Any AI-assisted pilot involving real users or restricted data requires resolution of the security blocker and explicit approval of scope, access and data handling. [Decomposition memo](decomposition-memo.md)
+
+### Participants, tasks and timing
+
+- Propose 12 employees, primarily Operations staff with varied experience and locations. Include representatives from other relevant departments only within approved scope, such as Sales for authorised policy enquiries. Each employee completes eight enquiries, four per method, for 96 attempts and 48 per method if all sessions complete. This is a manageable one-week sample for a directional comparison across task types.
+- Prepare four matched pairs per participant, two straightforward and two complex. Use distinct but equivalent task variants with similar source coverage, difficulty and verification effort. Ask employees to use the manual workflow for one variant of each pair and Ask Halyard for the other. Use the same current source set and equivalent permissions for both methods.
+- Counterbalance method order and randomly allocate variants within difficulty and participant groups. Give both methods equal practice on separate examples. Avoid repeating exact enquiries for an employee and keep participants from sharing answers during the test. Record prior familiarity and deviations.
+- Start the clock when the participant receives the enquiry. Stop when a correct, supported resolution is verified and ready to communicate. Include search, waiting, reading, citation checks, corrections, handoffs and escalation time. Verify manual source references using the same evidence standard. An independent SME reviews answers against a pre-agreed rubric, blinded to method where practical. Separate later study-only scoring time from operational verification time.
+- Agree a common observation limit and follow-up window before the study. Record attempt ID, method, difficulty, elapsed time, status, handoff reason, rework and cost. Distinguish first-contact resolution, resolution after escalation, incorrect closure, timeout and unresolved attempts. Keep the clock running through escalations within the observation window. Report unresolved cases and later outcomes separately. Include the cost of unsuccessful attempts in the method totals.
+
+### Five working days
+
+| Day | Planned activity |
+|---|---|
+| 1 | Confirm approvals, task set, expected answers, access equivalence and timing rules. Train participants on separate practice cases and assign the counterbalanced sequences. |
+| 2 | Begin measured tasks across both method orders. Check task assignment, timing capture and trace redaction. |
+| 3 | Continue matched tasks, including complex enquiries. Track handoffs and capture rework and correction time. |
+| 4 | Finish measured sessions, follow up on escalations within the agreed window and collect satisfaction feedback by method. |
+| 5 | Complete independent SME review, reconcile failed and unresolved attempts, then compare timings, correctness and costs and report coverage and limitations. |
+
+The short study may miss rare severe errors, seasonal workload, longer escalations and wider adoption costs. P95 is sensitive to individual tasks at this sample size. Report counts, paired differences and results by difficulty where there is enough data. Treat the results as directional and apply the separate security gate.
+
+### Business outcome metrics
+
+| Metric | Measurement |
+|---|---|
+| Average and median resolution time | Calculate the mean and median elapsed time among verified resolutions for each method. Compare paired differences where both variants resolve and report completion and timeout counts alongside timing. |
+| P95 resolution time | Report the 95th percentile of verified resolution times by method using a consistent percentile method. Report unresolved attempts separately so a low P95 does not conceal timeouts. |
+| Answer correctness | Divide independently verified correct final answers by assigned attempts, with incorrect and unresolved attempts counted as unsuccessful. Report first answers separately to expose corrections. |
+| First-contact resolution rate | Divide verified enquiries resolved without a handoff or follow-up contact by all attempts. |
+| Escalation rate | Divide attempts requiring a handoff to a colleague, SME or support team by all attempts. Report the reasons and added time. |
+| Employee satisfaction | Ask the same short post-task question for each method using a five-point scale. Report median, response count and recurring issues in aggregate. |
+| Cost per verified resolution | Divide total labour and operating costs for all attempts by the number verified, including checking, failed attempts and escalation in the numerator. |
+| Rework and error-related costs | Record correction time at an agreed loaded labour rate and attributable costs of errors or handoffs. Flag estimates and avoid counting the same cost twice. |
+| Net business savings | Compare total manual and AI-assisted costs at equivalent enquiry volumes and task mix. Include AI operating costs, employee verification, unresolved work, escalations and rework. Report changes in completion and correctness alongside any saving. |
+
+These outcomes assess the whole workflow. Technical evaluation separately checks tool routing, document retrieval, permissions and correctness against the golden cases. Even a favourable workflow comparison cannot clear a technical security failure.
+
+## Data protection and privacy
+
+- Collect only task IDs, pseudonymous participant IDs, timing, outcomes and the evidence needed to verify them. Use synthetic or appropriately anonymised tasks where possible. Keep unnecessary customer details, shipment records and credentials out of the task set and portfolio.
+- Apply approved role-based access to test sources and evaluation records. Limit raw evidence to authorised reviewers, redact titles, identifiers, tokens and sensitive text from logs and traces, and share aggregate study results.
+- Agree retention and deletion with Halyard before collection. Document owners, expiry, deletion from derived records and confirmation that deletion took effect. Keep any restricted defect evidence under approved access and retention arrangements.
+- Obtain source-owner approval for sampling, Customer Security approval for data flow and access, and Lena's review of confidentiality, logging and retention. Obtain operational and sponsor approval for participant scope and the study. External processing requires prior approval. [Discovery question log](discovery-question-log.md)
+
+## Proposed performance and cost budgets
+
+All budgets are proposals awaiting Halyard approval.
+
+| Measure | Proposed budget |
+|---|---|
+| AI response latency | P50 <= 10 seconds and P95 <= 30 seconds |
+| AI operating cost | Maximum £2 per enquiry |
+
+Measure AI response latency from request receipt to the complete response, including retrieval, tool calls and generation. Record errors and timeouts alongside latency percentiles. Total verified enquiry resolution time also includes employee reading, source checking, corrections and any handoff or escalation.
+
+Monitor request timings and model input and output tokens. Associate retrieval and model charges with each enquiry, including retries and follow-up calls. Allocate cloud infrastructure, monitoring and maintenance costs on an agreed basis, then reconcile per-enquiry costs with monthly spend. Set monthly forecast and spend alerts against the approved budget. Investigate expensive enquiries for repeated calls, oversized context or avoidable tool use. Use bounded retries, appropriate context limits and deterministic routes where a model call is unnecessary, while preserving access checks and answer quality.
+
+### Hypothetical commercial example
+
+These are illustrative assumptions. No figures were observed in a business trial.
+
+| Item | Hypothetical assumption or calculation |
+|---|---|
+| Manual resolution | 10 minutes at £5 per enquiry |
+| AI operating cost | £2 per enquiry |
+| Remaining employee verification | 2 minutes at £1, using the implied £0.50 per minute |
+| Combined AI-assisted cost | £2 + £1 = £3 per enquiry |
+| Potential saving | £5 minus £3 = £2 per enquiry, or 40% |
+| Potential saving across 1,000 enquiries | £2 × 1,000 = £2,000 |
+
+With £2 of AI operating cost against a £5 manual baseline, £3 is the total remaining allowance for verification and other costs before breaking even. The illustrative £1 verification cost uses part of that allowance, leaving £2 for additional costs. Rework, corrections, escalations and errors reduce the saving and can erase it. Faster responses alone do not justify deployment if reduced correctness creates greater business costs.
+
+## Acceptance and ownership
+
+| Proposed owner | Responsibility |
+|---|---|
+| FDE | Technical implementation, evaluation execution, monitoring, defect investigation and evidence compilation. |
+| Halyard IT/Security | Validate permissions independently and review security remediation and data handling. |
+| Halyard subject matter experts | Validate policy accuracy, source support and answer correctness. |
+| Halyard operational representatives | Validate the workflow and conduct user acceptance testing. The Customer Operations Lead retains production acceptance. |
+| Halyard sponsor | Approve proposed budgets and business acceptance criteria and make the final investment decision. |
+
+- **Proceed** Start the approved AI-assisted experiment only after the security blocker is resolved and necessary approvals are recorded. Recommend progression afterwards only with complete required security evidence, all agreed technical and business criteria met and measurable benefit against the agreed baseline.
+- **Revise** If the experiment is safe but the results are inconclusive or a quality, performance or cost target is missed, document the cause and propose bounded changes and a retest for approval.
+- **Stop** Stop the affected experiment and block release immediately on any permission failure that exposes restricted information or undermines verified enforcement. Also recommend stopping investment if the evidence shows insufficient incremental value, unacceptable errors or no credible path to the agreed cost and quality targets.
